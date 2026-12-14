@@ -24,7 +24,7 @@
 		z-index: 11;
 
 		&:not(:empty) {
-			border-bottom: 1px solid $c-utility-divider;
+			border-block-end: 1px solid $c-utility-divider;
 		}
 	}
 
@@ -32,16 +32,15 @@
 
 		@include googlesitekit-inner-padding;
 		background-color: $c-base;
-		left: 0;
+		inset-block-start: 0;
+		inset-inline: 0;
 		position: sticky;
-		right: 0;
-		top: 0;
 		transition: box-shadow $t-default ease-in-out;
 		z-index: $z-index-sk-header;
 
 		.wp-responsive-open & {
-			margin-left: -18px;
-			padding-left: 28px;
+			margin-inline-start: -18px;
+			padding-inline-start: 28px;
 		}
 
 		body.googlesitekit-showing-feature-tour &,
@@ -52,20 +51,20 @@
 		body.admin-bar & {
 
 			@media (min-width: $width-tablet + 1 + px) {
-				top: 46px;
+				inset-block-start: 46px;
 			}
 
 			@media (min-width: $bp-wpAdminBarTablet) {
-				top: 32px;
+				inset-block-start: 32px;
 			}
 		}
 
 		.googlesitekit-header__logo {
 			// prevent the logo from wrapping towards the tablet and mobile breakpoints
-			min-width: 150px;
+			min-inline-size: 150px;
 
 			@media (max-width: $bp-xsmallOnly) {
-				min-width: 100px;
+				min-inline-size: 100px;
 			}
 		}
 
@@ -80,7 +79,7 @@
 			display: flex;
 			font-size: $fs-body-sm;
 			letter-spacing: $ls-xs;
-			margin-right: -8px;
+			margin-inline-end: -8px;
 			padding: 8px;
 			transition: background-color $t-default ease-in-out, color $t-default ease-in-out;
 
@@ -92,7 +91,7 @@
 
 			svg {
 				fill: currentColor;
-				margin-left: $grid-gap-phone * 0.5;
+				margin-inline-start: $grid-gap-phone * 0.5;
 			}
 		}
 
@@ -100,18 +99,18 @@
 			display: inline-block;
 
 			.mdc-button__icon {
-				margin-right: 12px;
+				margin-inline-end: 12px;
 			}
 
 			.mdc-button__account {
-				margin-right: 0;
+				margin-inline-end: 0;
 			}
 
 			.mdc-button__icon,
 			.mdc-button__icon--image {
 				// increase default button image size
-				height: 28px;
-				width: 28px;
+				block-size: 28px;
+				inline-size: 28px;
 			}
 
 			.mdc-button__label {
@@ -137,28 +136,28 @@
 			}
 
 			svg {
-				margin-right: 0;
+				margin-inline-end: 0;
 
 				@media (min-width: $bp-tablet) {
-					margin-right: $grid-gap-phone * 0.5;
+					margin-inline-end: $grid-gap-phone * 0.5;
 				}
 			}
 
 			.mdc-button--dropdown {
 				color: $c-surfaces-on-surface-variant;
-				padding-right: $grid-gap-desktop;
+				padding-inline-end: $grid-gap-desktop;
 
 				// The caret belongs to the label; while the label is hidden the
 				// button is icon-only, so the caret hides with it.
 				@media (max-width: $bp-wpAdminBarTablet) {
 					background-image: none;
-					padding-right: 8px;
+					padding-inline-end: 8px;
 				}
 
 				@media (max-width: $bp-mobileOnly) {
 					background: none;
-					margin-right: 0;
-					padding-right: 8px;
+					margin-inline-end: 0;
+					padding-inline-end: 8px;
 				}
 
 				&:hover {
@@ -175,13 +174,13 @@
 				svg {
 
 					@media (max-width: $bp-mobileOnly) {
-						margin-right: 0;
+						margin-inline-end: 0;
 					}
 				}
 			}
 
 			.mdc-menu-surface {
-				right: 0;
+				inset-inline-end: 0;
 			}
 		}
 
@@ -242,12 +241,12 @@
 		background-color: $c-base;
 		border-radius: $br-sm;
 		display: flex;
-		left: var(--googlesitekit-date-picker-panel-left, 0);
-		min-height: var(--googlesitekit-date-picker-panel-min-height);
+		inline-size: var(--googlesitekit-date-picker-panel-width);
+		inset-block-start: var(--googlesitekit-date-picker-panel-top, 0);
+		inset-inline-start: var(--googlesitekit-date-picker-panel-left, 0);
+		min-block-size: var(--googlesitekit-date-picker-panel-min-height);
 		overflow: hidden;
 		position: absolute;
-		top: var(--googlesitekit-date-picker-panel-top, 0);
-		width: var(--googlesitekit-date-picker-panel-width);
 		z-index: $z-index-sk-header + 1;
 
 		&:focus {
@@ -256,7 +255,7 @@
 	}
 
 	.googlesitekit-date-range-picker__rail {
-		border-right: 1px solid $c-utility-divider;
+		border-inline-end: 1px solid $c-utility-divider;
 		flex: 0 0 200px;
 	}
 
@@ -264,7 +263,7 @@
 		display: flex;
 		flex: 1 1 auto;
 		flex-direction: column;
-		min-width: 0;
+		min-inline-size: 0;
 	}
 
 	.googlesitekit-date-range-picker__calendar {
